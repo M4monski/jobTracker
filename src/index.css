@@ -1,1 +1,8 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-teaching-light: #FFDBFD;
+  --color-teaching-soft: #C9BEFF;
+  --color-teaching-mid: #8494FF;
+  --color-teaching-dark: #6367FF;
+}

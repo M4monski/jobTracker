@@ -115,48 +115,58 @@ function App() {
     <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl w-full space-y-8">
         <div className="text-center">
-          <h1 className="text-4xl font-extrabold text-gray-900">
+          <h1 className="text-4xl font-extrabold text-teaching-dark ">
             Job Application Tracker
           </h1>
         </div>
-        <div className="bg-white p-8 rounded-lg shadow-lg">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6 text-left">
-            Add a New Job
+        <div className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-xl shadow-teaching-mid/10 border border-teaching-light/50 relative overflow-hidden">
+          <div className="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-gradient-to-br from-[#FFDBFD] to-[#C9BEFF] rounded-full opacity-50 blur-2xl pointer-events-none"></div>
+          <h2 className="text-2xl font-bold text-teaching-dark mb-6 text-left relative z-10 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2 text-teaching-mid" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+            Add a New Application
           </h2>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <input
-                type="text"
-                placeholder="Job Title"
-                value={jobTitle}
-                onChange={(e) => setJobTitle(e.target.value)}
-                className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
-                required
-              />
-              <input
-                type="text"
-                placeholder="Company"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
-                required
-              />
-            </div>
+          <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Company Email</label>
+                <label className="block text-sm font-medium text-teaching-dark mb-1.5 ml-1">Job Title / Position</label>
                 <input
-                  type="email"
-                  placeholder="Company Email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+                  type="text"
+                  placeholder="e.g. 3rd Grade Teacher"
+                  value={jobTitle}
+                  onChange={(e) => setJobTitle(e.target.value)}
+                  className="w-full p-3.5 bg-white/90 border border-teaching-light rounded-xl focus:ring-2 focus:ring-teaching-mid focus:border-teaching-mid outline-none transition-all shadow-sm placeholder-gray-400"
+                  required
                 />
               </div>
               <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="block text-sm font-medium text-gray-700">Job URL</label>
-                  <label className="flex items-center text-xs text-gray-600 cursor-pointer">
+                <label className="block text-sm font-medium text-teaching-dark mb-1.5 ml-1">School / District Name</label>
+                <input
+                  type="text"
+                  placeholder="e.g. Lincoln Elementary"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  className="w-full p-3.5 bg-white/90 border border-teaching-light rounded-xl focus:ring-2 focus:ring-teaching-mid focus:border-teaching-mid outline-none transition-all shadow-sm placeholder-gray-400"
+                  required
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label className="block text-sm font-medium text-teaching-dark mb-1.5 ml-1">Contact Email</label>
+                <input
+                  type="email"
+                  placeholder="principal@school.edu"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full p-3.5 bg-white/90 border border-teaching-light rounded-xl focus:ring-2 focus:ring-teaching-mid focus:border-teaching-mid outline-none transition-all shadow-sm placeholder-gray-400"
+                />
+              </div>
+              <div>
+                <div className="flex items-center justify-between mb-1.5 ml-1">
+                  <label className="block text-sm font-medium text-teaching-dark">Job Listing URL</label>
+                  <label className="flex items-center text-xs font-semibold text-teaching-mid cursor-pointer hover:text-teaching-dark transition-colors">
                     <input
                       type="checkbox"
                       checked={isPhysical}
@@ -164,81 +174,81 @@ function App() {
                         setIsPhysical(e.target.checked);
                         if (e.target.checked) setJobUrl('');
                       }}
-                      className="mr-1.5 h-3 w-3 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500"
+                      className="mr-1.5 h-4 w-4 accent-teaching-dark rounded focus:ring-teaching-mid mix-blend-multiply"
                     />
                     Physical / No URL
                   </label>
                 </div>
                 <input
                   type="url"
-                  placeholder={isPhysical ? "Not applicable" : "https://example.com/job"}
+                  placeholder={isPhysical ? "Not applicable for this job" : "https://edjoin.org/..."}
                   value={jobUrl}
                   onChange={(e) => setJobUrl(e.target.value)}
                   disabled={isPhysical}
-                  className={`w-full p-3 border rounded-md focus:ring-2 focus:ring-indigo-500 transition-colors ${
+                  className={`w-full p-3.5 border rounded-xl focus:ring-2 focus:ring-teaching-mid focus:border-teaching-mid outline-none transition-all shadow-sm ${
                     isPhysical 
-                      ? 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed' 
-                      : 'border-gray-300 bg-white'
+                      ? 'bg-gray-50 border-gray-200 text-gray-400 cursor-not-allowed' 
+                      : 'bg-white/90 border-teaching-light text-gray-800 placeholder-gray-400'
                   }`}
                 />
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Application Date</label>
+                <label className="block text-sm font-medium text-teaching-dark mb-1.5 ml-1">Application Date</label>
                 <input
                   type="date"
                   value={applicationDate}
                   onChange={(e) => setApplicationDate(e.target.value)}
-                  className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+                  className="w-full p-3.5 bg-white/90 border border-teaching-light rounded-xl focus:ring-2 focus:ring-teaching-mid focus:border-teaching-mid outline-none transition-all shadow-sm text-gray-700"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Deadline Date</label>
+                <label className="block text-sm font-medium text-teaching-dark mb-1.5 ml-1">Deadline</label>
                 <input
                   type="date"
                   value={deadline}
                   onChange={(e) => setDeadline(e.target.value)}
-                  className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+                  className="w-full p-3.5 bg-white/90 border border-teaching-light rounded-xl focus:ring-2 focus:ring-teaching-mid focus:border-teaching-mid outline-none transition-all shadow-sm text-gray-700"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                <label className="block text-sm font-medium text-teaching-dark mb-1.5 ml-1">Current Status</label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value)}
-                  className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500 bg-white"
+                  className="w-full p-3.5 border border-teaching-light rounded-xl focus:ring-2 focus:ring-teaching-mid focus:border-teaching-mid outline-none bg-white/90 transition-all shadow-sm text-gray-800"
                 >
-                  <option value="To Apply">To Apply</option>
-                  <option value="Applied">Applied</option>
-                  <option value="Interviewing">Interviewing</option>
-                  <option value="Offer">Offer</option>
-                  <option value="Rejected">Rejected</option>
-                  <option value="Ghosted">Ghosted</option>
+                  <option value="To Apply">To Apply 📝</option>
+                  <option value="Applied">Applied ✅</option>
+                  <option value="Interviewing">Interviewing 🗣️</option>
+                  <option value="Offer">Offer 🎉</option>
+                  <option value="Rejected">Rejected ❌</option>
+                  <option value="Ghosted">Ghosted 👻</option>
                 </select>
               </div>
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+              <label className="block text-sm font-medium text-teaching-dark mb-1.5 ml-1">Personal Notes</label>
               <textarea
-                placeholder="Any additional notes..."
+                placeholder="e.g. Bring portfolio to interview, met principal at job fair..."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 rows="3"
-                className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-indigo-500"
+                className="w-full p-3.5 bg-white/90 border border-teaching-light rounded-xl focus:ring-2 focus:ring-teaching-mid focus:border-teaching-mid outline-none transition-all shadow-sm placeholder-gray-400"
               />
             </div>
             <button
               type="submit"
-              className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-md transition duration-300"
+              className="w-full bg-gradient-to-r from-teaching-mid to-teaching-dark hover:from-teaching-dark hover:to-[#4e51cc] text-white font-bold py-4 px-4 rounded-xl transition-all duration-300 shadow-lg shadow-teaching-mid/40 transform hover:-translate-y-0.5"
             >
-              Add Job
+              Add New Application
             </button>
           </form>
         </div>
 
         <div className="bg-white p-8 rounded-lg shadow-lg overflow-x-auto">
-          <h2 className="text-2xl font-bold text-gray-800 mb-6 text-left">
+          <h2 className="text-2xl font-bold text-teaching-dark mb-6 text-left">
             My Job Applications
           </h2>
           {jobs.length > 0 ? (
@@ -271,7 +281,7 @@ function App() {
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="text-sm font-medium text-gray-900">{job.title}</div>
                       {job.jobUrl && job.jobUrl !== 'Physical Application' ? (
-                        <a href={job.jobUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-indigo-600 hover:text-indigo-900">
+                        <a href={job.jobUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-teaching-dark hover:opacity-80 transition-opacity">
                           View Listing
                         </a>
                       ) : job.jobUrl === 'Physical Application' ? (
@@ -294,13 +304,13 @@ function App() {
                       <select
                         value={job.status}
                         onChange={(e) => updateStatus(job.id, e.target.value)}
-                        className={`text-xs font-semibold rounded-full px-3 py-1 border-0 ring-1 ring-inset focus:ring-2 focus:ring-inset focus:ring-indigo-600 
-                          ${job.status === 'Applied' ? 'bg-blue-50 text-blue-700 ring-blue-600/20' : 
-                            job.status === 'Interviewing' ? 'bg-purple-50 text-purple-700 ring-purple-600/20' : 
-                            job.status === 'Offer' ? 'bg-green-50 text-green-700 ring-green-600/20' : 
-                            job.status === 'Rejected' ? 'bg-red-50 text-red-700 ring-red-600/20' : 
-                            job.status === 'Ghosted' ? 'bg-gray-50 text-gray-700 ring-gray-600/20' : 
-                            'bg-yellow-50 text-yellow-700 ring-yellow-600/20'
+                        className={`text-xs font-semibold rounded-full px-3 py-1 border-0 ring-1 ring-inset outline-none focus:ring-2 focus:ring-inset focus:ring-teaching-dark transition-colors cursor-pointer
+                          ${job.status === 'Applied' ? 'bg-[#FFDBFD] text-pink-800 ring-pink-500/30' : 
+                            job.status === 'Interviewing' ? 'bg-[#C9BEFF] text-indigo-900 ring-indigo-500/30' : 
+                            job.status === 'Offer' ? 'bg-green-100 text-green-800 ring-green-600/30' : 
+                            job.status === 'Rejected' ? 'bg-red-50 text-red-800 ring-red-600/20' : 
+                            job.status === 'Ghosted' ? 'bg-gray-100 text-gray-800 ring-gray-600/20' : 
+                            'bg-blue-50 text-[#6367FF] ring-[#6367FF]/20'
                           }`}
                       >
                         <option value="To Apply" className="text-gray-900 bg-white">To Apply</option>
