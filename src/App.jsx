@@ -224,7 +224,7 @@ function App() {
                 <label className="block text-sm font-medium text-teaching-dark mb-1.5 ml-1">School / District Name</label>
                 <input
                   type="text"
-                  placeholder="e.g. Lincoln Elementary"
+                  placeholder="e.g. Labangon Highschool"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
                   className="w-full p-3.5 bg-white/90 border border-teaching-light rounded-xl focus:ring-2 focus:ring-teaching-mid focus:border-teaching-mid outline-none transition-all shadow-sm placeholder-gray-400"
@@ -330,7 +330,7 @@ function App() {
             <div>
               <label className="block text-sm font-medium text-teaching-dark mb-1.5 ml-1">Personal Notes</label>
               <textarea
-                placeholder="e.g. Bring portfolio to interview, met principal at job fair..."
+                placeholder="e.g. Bring portfolio to interview, met the principal at the job fair..."
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 rows="3"
